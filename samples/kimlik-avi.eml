@@ -1,0 +1,28 @@
+From: "Garanti BBVA garanti.com.tr" <destek@hesap-dogrula.ru>
+Return-Path: <bounce@mailer-ru.ru>
+Reply-To: cevap@baska-adres.com
+To: musteri@ornek.com
+Subject: ACIL: Hesabiniz askiya alinacak, hemen dogrulayin
+Date: Tue, 16 Dec 2026 03:12:00 +0000
+Authentication-Results: mx.ornek.com; spf=fail smtp.mailfrom=mailer-ru.ru;
+ dkim=fail header.d=hesap-dogrula.ru; dmarc=fail header.from=hesap-dogrula.ru
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="X1"
+
+--X1
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Sayin musterimiz, hesabiniz askiya alinacak. Lutfen hemen sifrenizi dogrulayin.</p>
+<p><a href="http://193.41.12.9/login">https://www.garanti.com.tr/giris</a></p>
+<p>Odeme: <a href="http://paypal-guvenlik.com/tr">PayPal</a></p>
+</body></html>
+
+--X1
+Content-Type: application/octet-stream; name="fatura.pdf.exe"
+Content-Disposition: attachment; filename="fatura.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AAA==
+
+--X1--

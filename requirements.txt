@@ -1,0 +1,4 @@
+# Çekirdek analiz yalnızca Python standart kütüphanesini kullanır.
+# Aşağıdakiler sadece isteğe bağlı parçalar içindir.
+flask>=3.0      # web.py (yerel tarayıcı arayüzü)
+pytest>=8.0     # testler

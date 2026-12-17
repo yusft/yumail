@@ -1,0 +1,16 @@
+From: Garanti BBVA <bilgi@garanti.com.tr>
+Return-Path: <bilgi@garanti.com.tr>
+Reply-To: bilgi@garanti.com.tr
+To: musteri@ornek.com
+Subject: Ekstre bilgilendirmesi
+Date: Tue, 16 Dec 2026 09:00:00 +0300
+Authentication-Results: mx.ornek.com; spf=pass smtp.mailfrom=garanti.com.tr;
+ dkim=pass header.d=garanti.com.tr; dmarc=pass header.from=garanti.com.tr
+Content-Type: text/plain; charset=utf-8
+
+Merhaba,
+
+Aralik ayi hesap ekstreniz hazir. Internet subesinden goruntuleyebilirsiniz:
+https://www.garanti.com.tr/ekstre
+
+Iyi gunler.
