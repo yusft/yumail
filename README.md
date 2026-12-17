@@ -1,56 +1,49 @@
 # yumail
 
-`.eml` uzantılı bir e-postayı inceleyip kimlik avı (phishing) izlerini kanıtıyla gösterir ve 0–100 risk skoru verir. E-posta hiçbir yere gönderilmez; her şey yerelde çalışır.
+Şüpheli bir e-postayı (`.eml`) inceler, oltalama (phishing) izlerini gösterir ve 0–100 arası risk puanı verir. E-posta hiçbir yere gönderilmez.
 
-## Ne kontrol eder
+## Özellikler
 
-- **Kimlik doğrulama:** `Authentication-Results` başlığından SPF, DKIM, DMARC sonuçları.
-- **Gönderen tutarlılığı:** `From`, `Return-Path` ve `Reply-To` alan adları uyuşuyor mu; görünen ada sahte marka adı gömülmüş mü.
-- **Bağlantılar:** IP'ye giden adres, punycode (`xn--`), `@` ile gizlenmiş hedef, kısaltıcı, marka taklidi (paypal-guvenlik gibi), ve bağlantı metninin gerçek hedefi gizlemesi.
-- **Ekler:** çalıştırılabilir dosyalar, çift uzantı (`fatura.pdf.exe`), makrolu Office belgeleri, HTML ekleri.
+- SPF, DKIM ve DMARC sonuçlarını okur
+- Gönderen, Return-Path ve Reply-To uyuşmazlığını yakalar
+- Sahte bağlantıları bulur: IP adresi, punycode, kısaltıcı, marka taklidi (`paypal-guvenlik.com`)
+- Tehlikeli ekleri işaretler: `.exe`, çift uzantı (`fatura.pdf.exe`), makrolu Office belgesi
+- Komut satırı ve tarayıcı arayüzü
 
-Her bulgu önem derecesine göre puan ekler: Temiz < 15, Dikkat 15+, Şüpheli 40+, Tehlikeli 70+.
+## Kurulum
+
+Python 3.10 veya üstü gerekir.
+
+```bash
+git clone https://github.com/yusft/yumail.git
+cd yumail
+pip install -r requirements.txt
+```
+
+Komut satırı sürümü ek paket istemez. `requirements.txt` sadece web arayüzü (Flask) ve testler (pytest) içindir.
 
 ## Kullanım
 
-Çekirdek analiz yalnızca Python 3.10+ standart kütüphanesini kullanır; bağımlılık gerekmez.
-
 ```bash
-python -m yumail samples/kimlik-avi.eml        # okunur rapor
-python -m yumail samples/kimlik-avi.eml --json # JSON
+python -m yumail samples/kimlik-avi.eml
+python -m yumail samples/kimlik-avi.eml --json
 ```
 
-Tarayıcı arayüzü (dosya sürükle-bırak, içerik diske yazılmaz):
+Web arayüzü:
 
 ```bash
-pip install flask
-python -m yumail.web        # http://127.0.0.1:7000
+python -m yumail.web
 ```
+
+Sonra tarayıcıda `http://127.0.0.1:7000` adresini aç ve `.eml` dosyasını seç.
+
+Bir e-postayı `.eml` olarak kaydetmek için: Gmail'de "Orijinali göster > İndir", Outlook'ta "Farklı kaydet".
 
 ## Test
 
 ```bash
-pip install pytest
 python -m pytest
 ```
-
-## Yapı
-
-```
-yumail/
-  parser.py        .eml -> alanlar (başlık, gövde, ekler)
-  headers.py       SPF/DKIM/DMARC + gönderen tutarlılığı
-  links.py         bağlantı çıkarma + kimlik avı işaretleri
-  attachments.py   ek dosya risk kontrolü
-  model.py         bulgu ve skor modeli
-  cli.py / web.py  komut satırı ve tarayıcı arayüzü
-samples/           bir temiz, bir kimlik avı örneği
-tests/             pytest
-```
-
-## Sınırlar
-
-Başlıklardaki SPF/DKIM/DMARC sonuçlarını alan adının canlı kaydını sorgulamadan, e-postayı teslim eden sunucunun yazdığı haliyle okur. Bağlantıları ziyaret etmez, ekleri açmaz; yalnızca üstbilgi ve adlara bakar. Karar bir ipucudur, kesin hüküm değildir.
 
 ## Lisans
 
