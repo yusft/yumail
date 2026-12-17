@@ -1,6 +1,8 @@
 """Yerel tarayıcı arayüzü. Yüklenen .eml bellekte analiz edilir, diske yazılmaz."""
 from __future__ import annotations
 
+from html import escape
+
 from flask import Flask, request
 
 from .analyzer import analyze
@@ -23,14 +25,15 @@ small{{color:#666}}</style>
 
 
 def _render(report) -> str:
+    # Konu, gönderen ve bulgu detayları saldırganın yazdığı metindir: hepsi kaçışlanır.
     color = {"Tehlikeli": "high", "Şüpheli": "medium", "Dikkat": "low"}.get(report.verdict, "low")
     rows = "".join(
-        f"<div class=f><b>{f.title}</b> <span class='b {f.severity}'>{f.severity}</span>"
-        f"<br><small>{f.detail}</small></div>"
+        f"<div class=f><b>{escape(f.title)}</b> <span class='b {f.severity}'>{f.severity}</span>"
+        f"<br><small>{escape(f.detail or '')}</small></div>"
         for f in sorted(report.findings, key=lambda x: -x.points)
     ) or "<p>Iz bulunamadi.</p>"
-    return (f"<hr><p><b>Konu:</b> {report.subject or '(yok)'}<br>"
-            f"<b>Gonderen:</b> {report.from_name} &lt;{report.from_addr}&gt;</p>"
+    return (f"<hr><p><b>Konu:</b> {escape(report.subject or '(yok)')}<br>"
+            f"<b>Gonderen:</b> {escape(report.from_name or '')} &lt;{escape(report.from_addr or '')}&gt;</p>"
             f"<p class=score>{report.score}/100 "
             f"<span class='b {color}'>{report.verdict}</span></p>{rows}")
 
